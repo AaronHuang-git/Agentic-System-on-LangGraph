@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Secrets / env
+.env
+
+# DuckDB transient files (the .duckdb file itself IS committed; its WAL is not)
+*.duckdb.wal
+*.duckdb.tmp/
+
+# Eval resume cache (transient; results/*.md|json are committed)
+evals/results/_cache/
+
+# OS / editor
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

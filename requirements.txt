@@ -1,0 +1,21 @@
+# AutoAnalyst - pinned dependencies (Python 3.12)
+# Core LLM SDK
+anthropic==0.104.1
+
+# LangGraph agent stack
+langgraph==1.2.2
+langchain-core==1.4.0
+langchain-anthropic==1.4.4
+
+# Synthetic ERP database + data generation
+duckdb==1.5.3
+faker==40.21.0
+
+# Streaming API (Night 7)
+fastapi==0.136.3
+uvicorn==0.46.0
+
+# Notebooks
+jupyter
+nbformat
+ipywidgets==8.1.8
