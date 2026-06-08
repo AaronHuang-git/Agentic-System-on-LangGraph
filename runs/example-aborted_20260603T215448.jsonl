@@ -1,0 +1,10 @@
+{"record": "meta", "task_id": "example-aborted", "timestamp": "20260603T215448", "question": "an impossible looping question", "final_answer": "[ABORTED] Exceeded iteration cap (4 steps) before finishing.\n\nBest effort so far: one more query", "confidence": "low", "iteration_count": 5, "total_cost_usd": 0.0006, "sql_history": ["SELECT 1", "SELECT 1", "SELECT 1", "SELECT 1"], "aborted": true, "abort_reason": "Exceeded iteration cap (4 steps) before finishing.", "reflection_verdict": ""}
+{"record": "message", "index": 0, "type": "HumanMessage", "content": "an impossible looping question"}
+{"record": "message", "index": 1, "type": "AIMessage", "content": "one more query", "tool_calls": [{"name": "execute_sql", "args": {"query": "SELECT 1"}, "id": "x"}], "usage": {"input_tokens": 100, "output_tokens": 10, "total_tokens": 110}}
+{"record": "message", "index": 2, "type": "ToolMessage", "content": "| 1 |\n| --- |\n| 1 |", "tool_call_id": "x"}
+{"record": "message", "index": 3, "type": "AIMessage", "content": "one more query", "tool_calls": [{"name": "execute_sql", "args": {"query": "SELECT 1"}, "id": "x"}], "usage": {"input_tokens": 100, "output_tokens": 10, "total_tokens": 110}}
+{"record": "message", "index": 4, "type": "ToolMessage", "content": "| 1 |\n| --- |\n| 1 |", "tool_call_id": "x"}
+{"record": "message", "index": 5, "type": "AIMessage", "content": "one more query", "tool_calls": [{"name": "execute_sql", "args": {"query": "SELECT 1"}, "id": "x"}], "usage": {"input_tokens": 100, "output_tokens": 10, "total_tokens": 110}}
+{"record": "message", "index": 6, "type": "ToolMessage", "content": "| 1 |\n| --- |\n| 1 |", "tool_call_id": "x"}
+{"record": "message", "index": 7, "type": "AIMessage", "content": "one more query", "tool_calls": [{"name": "execute_sql", "args": {"query": "SELECT 1"}, "id": "x"}], "usage": {"input_tokens": 100, "output_tokens": 10, "total_tokens": 110}}
+{"record": "message", "index": 8, "type": "ToolMessage", "content": "| 1 |\n| --- |\n| 1 |", "tool_call_id": "x"}
