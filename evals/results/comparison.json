@@ -1,0 +1,287 @@
+{
+  "dry_run": true,
+  "by_pattern": {
+    "react": [
+      {
+        "id": "E01",
+        "difficulty": "easy",
+        "question": "How many customers are there in total?",
+        "answer": "There are 5,000 customers.",
+        "facts_present": [
+          true
+        ],
+        "success": true,
+        "grounded": true,
+        "judge_reasoning": "stub judge",
+        "judge_cost": 0.0,
+        "latency_s": 0.0,
+        "iteration_count": 3,
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "sql_count": 1,
+        "agent_cost": 0.0,
+        "aborted": false,
+        "tables_hit": [],
+        "table_coverage": 0.0,
+        "total_cost": 0.0
+      },
+      {
+        "id": "E02",
+        "difficulty": "easy",
+        "question": "How many products are currently active?",
+        "answer": "There are 908 active products.",
+        "facts_present": [
+          true
+        ],
+        "success": true,
+        "grounded": true,
+        "judge_reasoning": "stub judge",
+        "judge_cost": 0.0,
+        "latency_s": 0.0,
+        "iteration_count": 3,
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "sql_count": 1,
+        "agent_cost": 0.0,
+        "aborted": false,
+        "tables_hit": [],
+        "table_coverage": 0.0,
+        "total_cost": 0.0
+      },
+      {
+        "id": "E03",
+        "difficulty": "easy",
+        "question": "How many orders have a status of 'cancelled'?",
+        "answer": "I could not determine the answer from the available data.",
+        "facts_present": [
+          false
+        ],
+        "success": false,
+        "grounded": false,
+        "judge_reasoning": "stub judge",
+        "judge_cost": 0.0,
+        "latency_s": 0.0,
+        "iteration_count": 3,
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "sql_count": 1,
+        "agent_cost": 0.0,
+        "aborted": false,
+        "tables_hit": [],
+        "table_coverage": 0.0,
+        "total_cost": 0.0
+      },
+      {
+        "id": "E04",
+        "difficulty": "easy",
+        "question": "How many distinct product categories are there?",
+        "answer": "There are 8 distinct product categories.",
+        "facts_present": [
+          true
+        ],
+        "success": true,
+        "grounded": true,
+        "judge_reasoning": "stub judge",
+        "judge_cost": 0.0,
+        "latency_s": 0.0,
+        "iteration_count": 3,
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "sql_count": 1,
+        "agent_cost": 0.0,
+        "aborted": false,
+        "tables_hit": [],
+        "table_coverage": 0.0,
+        "total_cost": 0.0
+      }
+    ],
+    "react+reflect": [
+      {
+        "id": "E01",
+        "difficulty": "easy",
+        "question": "How many customers are there in total?",
+        "answer": "There are 5,000 customers.",
+        "facts_present": [
+          true
+        ],
+        "success": true,
+        "grounded": true,
+        "judge_reasoning": "stub judge",
+        "judge_cost": 0.0,
+        "latency_s": 0.0,
+        "iteration_count": 3,
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "sql_count": 1,
+        "agent_cost": 0.0,
+        "aborted": false,
+        "tables_hit": [],
+        "table_coverage": 0.0,
+        "total_cost": 0.0
+      },
+      {
+        "id": "E02",
+        "difficulty": "easy",
+        "question": "How many products are currently active?",
+        "answer": "There are 908 active products.",
+        "facts_present": [
+          true
+        ],
+        "success": true,
+        "grounded": true,
+        "judge_reasoning": "stub judge",
+        "judge_cost": 0.0,
+        "latency_s": 0.0,
+        "iteration_count": 3,
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "sql_count": 1,
+        "agent_cost": 0.0,
+        "aborted": false,
+        "tables_hit": [],
+        "table_coverage": 0.0,
+        "total_cost": 0.0
+      },
+      {
+        "id": "E03",
+        "difficulty": "easy",
+        "question": "How many orders have a status of 'cancelled'?",
+        "answer": "I could not determine the answer from the available data.",
+        "facts_present": [
+          false
+        ],
+        "success": false,
+        "grounded": false,
+        "judge_reasoning": "stub judge",
+        "judge_cost": 0.0,
+        "latency_s": 0.0,
+        "iteration_count": 3,
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "sql_count": 1,
+        "agent_cost": 0.0,
+        "aborted": false,
+        "tables_hit": [],
+        "table_coverage": 0.0,
+        "total_cost": 0.0
+      },
+      {
+        "id": "E04",
+        "difficulty": "easy",
+        "question": "How many distinct product categories are there?",
+        "answer": "There are 8 distinct product categories.",
+        "facts_present": [
+          true
+        ],
+        "success": true,
+        "grounded": true,
+        "judge_reasoning": "stub judge",
+        "judge_cost": 0.0,
+        "latency_s": 0.0,
+        "iteration_count": 3,
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "sql_count": 1,
+        "agent_cost": 0.0,
+        "aborted": false,
+        "tables_hit": [],
+        "table_coverage": 0.0,
+        "total_cost": 0.0
+      }
+    ],
+    "plan-execute": [
+      {
+        "id": "E01",
+        "difficulty": "easy",
+        "question": "How many customers are there in total?",
+        "answer": "There are 5,000 customers.",
+        "facts_present": [
+          true
+        ],
+        "success": true,
+        "grounded": true,
+        "judge_reasoning": "stub judge",
+        "judge_cost": 0.0,
+        "latency_s": 0.0,
+        "iteration_count": 3,
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "sql_count": 1,
+        "agent_cost": 0.0,
+        "aborted": false,
+        "tables_hit": [],
+        "table_coverage": 0.0,
+        "total_cost": 0.0
+      },
+      {
+        "id": "E02",
+        "difficulty": "easy",
+        "question": "How many products are currently active?",
+        "answer": "There are 908 active products.",
+        "facts_present": [
+          true
+        ],
+        "success": true,
+        "grounded": true,
+        "judge_reasoning": "stub judge",
+        "judge_cost": 0.0,
+        "latency_s": 0.0,
+        "iteration_count": 3,
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "sql_count": 1,
+        "agent_cost": 0.0,
+        "aborted": false,
+        "tables_hit": [],
+        "table_coverage": 0.0,
+        "total_cost": 0.0
+      },
+      {
+        "id": "E03",
+        "difficulty": "easy",
+        "question": "How many orders have a status of 'cancelled'?",
+        "answer": "I could not determine the answer from the available data.",
+        "facts_present": [
+          false
+        ],
+        "success": false,
+        "grounded": false,
+        "judge_reasoning": "stub judge",
+        "judge_cost": 0.0,
+        "latency_s": 0.0,
+        "iteration_count": 3,
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "sql_count": 1,
+        "agent_cost": 0.0,
+        "aborted": false,
+        "tables_hit": [],
+        "table_coverage": 0.0,
+        "total_cost": 0.0
+      },
+      {
+        "id": "E04",
+        "difficulty": "easy",
+        "question": "How many distinct product categories are there?",
+        "answer": "There are 8 distinct product categories.",
+        "facts_present": [
+          true
+        ],
+        "success": true,
+        "grounded": true,
+        "judge_reasoning": "stub judge",
+        "judge_cost": 0.0,
+        "latency_s": 0.0,
+        "iteration_count": 3,
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "sql_count": 1,
+        "agent_cost": 0.0,
+        "aborted": false,
+        "tables_hit": [],
+        "table_coverage": 0.0,
+        "total_cost": 0.0
+      }
+    ]
+  }
+}

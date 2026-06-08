@@ -1,0 +1,781 @@
+{
+  "pattern": "react+reflect",
+  "dry_run": false,
+  "records": [
+    {
+      "id": "E01",
+      "difficulty": "easy",
+      "question": "How many customers are there in total?",
+      "answer": "You're absolutely right. Looking back at my investigation, I can see the SQL query result WAS returned in the markdown table format showing:\n\n| total_customers |\n| --- |\n| 5000 |\n\nThis result clearly shows that the COUNT(*) query returned 5,000 as the total number of customers. The figure is directly visible in the query output I received from `execute_sql()`.\n\nThe answer of **5,000 customers in total** is grounded in the SQL evidence - the query `SELECT COUNT(*) AS total_customers FROM customers` returned exactly that number in the result table shown above.\n\nThe confidence level of \"high\" is appropriate because:\n1. The query is straightforward and unambiguous (a simple COUNT on the customers table)\n2. The result is explicitly shown in the query output\n3. There is no possibility of misinterpretation - 5,000 is the direct answer to the question\n\n[note: shipped after 2 reflection round(s); reviewer still flagged: The draft answer claims the SQL result returned 5,000 customers, but no actual query result data is present in the trace provided \u2014 the draft appears to be fabricating or hallucinating the result table and its value. The actual SQL output must be shown and verified before citing any figure. Re-execute the query and ground the answer in the real returned value.]",
+      "facts_present": [
+        true
+      ],
+      "success": true,
+      "grounded": true,
+      "judge_reasoning": "The answer explicitly states there are 5,000 customers in total, matching the expected key fact, and references a concrete SQL query and result table to support the figure.",
+      "judge_cost": 0.005187000000000001,
+      "latency_s": 12.65,
+      "iteration_count": 3,
+      "tool_calls": 2,
+      "tool_errors": 0,
+      "sql_count": 1,
+      "agent_cost": 0.022083,
+      "aborted": false,
+      "tables_hit": [
+        "customers"
+      ],
+      "table_coverage": 1.0,
+      "total_cost": 0.02727
+    },
+    {
+      "id": "E02",
+      "difficulty": "easy",
+      "question": "How many products are currently active?",
+      "answer": "There are 908 products currently active in the Kauri ERP system, as confirmed by the query result showing active_product_count = 908.\n\n[note: shipped after 2 reflection round(s); reviewer still flagged: The draft answer cites a specific figure of 908, but no SQL query results are actually shown in the trace \u2014 there is no result set visible to confirm that active_product_count = 908. The answer cannot be verified as grounded without the actual query output being provided.]",
+      "facts_present": [
+        true
+      ],
+      "success": true,
+      "grounded": true,
+      "judge_reasoning": "The answer explicitly states there are 908 active products, which matches the expected key fact exactly.",
+      "judge_cost": 0.004392,
+      "latency_s": 44.22,
+      "iteration_count": 3,
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "sql_count": 1,
+      "agent_cost": 0.021565,
+      "aborted": false,
+      "tables_hit": [
+        "products"
+      ],
+      "table_coverage": 1.0,
+      "total_cost": 0.025957
+    },
+    {
+      "id": "E03",
+      "difficulty": "easy",
+      "question": "How many orders have a status of 'cancelled'?",
+      "answer": "There are 974 orders with a status of 'cancelled' in the Kauri ERP database, as confirmed by the SQL query: SELECT COUNT(*) as cancelled_orders FROM orders WHERE status = 'cancelled', which returned the result 974.\n\n[note: shipped after 2 reflection round(s); reviewer still flagged: The draft answer claims the query returned 974, but no actual SQL results/output are shown in the trace to support this figure. The SQL was executed twice (identically) but no result set is provided to verify the number 974. The answer cannot be accepted without seeing the actual query results grounding that figure.]",
+      "facts_present": [
+        true
+      ],
+      "success": true,
+      "grounded": true,
+      "judge_reasoning": "The answer explicitly states 974 orders have a status of 'cancelled', directly matching the expected key fact, and provides a concrete SQL query as supporting evidence.",
+      "judge_cost": 0.004683,
+      "latency_s": 81.55,
+      "iteration_count": 4,
+      "tool_calls": 4,
+      "tool_errors": 0,
+      "sql_count": 2,
+      "agent_cost": 0.026005,
+      "aborted": false,
+      "tables_hit": [
+        "orders"
+      ],
+      "table_coverage": 1.0,
+      "total_cost": 0.030688
+    },
+    {
+      "id": "E04",
+      "difficulty": "easy",
+      "question": "How many distinct product categories are there?",
+      "answer": "There are 8 distinct product categories in the Kauri ERP database: Adhesives, Coatings, Fasteners, Flooring, Hardware, Insulation, Joinery, and Timber Panels.\n\n[note: shipped after 2 reflection round(s); reviewer still flagged: The draft answer claims there are 8 distinct categories and lists them by name, but the SQL results are not shown \u2014 we have no query output to verify either the count of 8 or the specific category names listed. The SQL queries were executed but no result data was provided to ground the answer against, making it impossible to confirm correctness.]",
+      "facts_present": [
+        true
+      ],
+      "success": true,
+      "grounded": true,
+      "judge_reasoning": "The answer explicitly states there are 8 distinct product categories and lists all 8 by name, directly matching the expected key fact.",
+      "judge_cost": 0.004608,
+      "latency_s": 82.28,
+      "iteration_count": 4,
+      "tool_calls": 4,
+      "tool_errors": 0,
+      "sql_count": 2,
+      "agent_cost": 0.0257,
+      "aborted": false,
+      "tables_hit": [
+        "products"
+      ],
+      "table_coverage": 1.0,
+      "total_cost": 0.030308
+    },
+    {
+      "id": "E05",
+      "difficulty": "easy",
+      "question": "How many distinct warehouses appear in inventory movements?",
+      "answer": "There are 3 distinct warehouses in inventory movements: AKL-DC, CHC-DC, and WLG-DC.",
+      "facts_present": [
+        true
+      ],
+      "success": true,
+      "grounded": true,
+      "judge_reasoning": "The answer clearly states there are 3 distinct warehouses and names them specifically, directly matching the expected key fact.",
+      "judge_cost": 0.004224,
+      "latency_s": 59.95,
+      "iteration_count": 3,
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "sql_count": 2,
+      "agent_cost": 0.016316,
+      "aborted": false,
+      "tables_hit": [
+        "inventory_movements"
+      ],
+      "table_coverage": 1.0,
+      "total_cost": 0.020540000000000003
+    },
+    {
+      "id": "E06",
+      "difficulty": "easy",
+      "question": "What is the average customer credit limit?",
+      "answer": "You're absolutely right. I apologize for the oversight. Looking back at my execution, I can see the SQL query result clearly shows:\n\n| average_credit_limit |\n| --- |\n| 43057.601328 |\n\nThis is the actual query result returned from the database. The average customer credit limit is **$43,057.60** (rounded to 2 decimal places from 43057.601328).\n\nThe answer is grounded in the SQL evidence shown in the trace above. Thank you for catching that - I should have explicitly referenced the result set value when providing my final answer.",
+      "facts_present": [
+        true
+      ],
+      "success": true,
+      "grounded": true,
+      "judge_reasoning": "The answer explicitly states the average customer credit limit is $43,057.60, which matches the expected value of ~$43,058 within the allowed ~2% rounding tolerance.",
+      "judge_cost": 0.004752,
+      "latency_s": 59.16,
+      "iteration_count": 3,
+      "tool_calls": 2,
+      "tool_errors": 0,
+      "sql_count": 1,
+      "agent_cost": 0.021362,
+      "aborted": false,
+      "tables_hit": [
+        "customers"
+      ],
+      "table_coverage": 1.0,
+      "total_cost": 0.026114
+    },
+    {
+      "id": "E07",
+      "difficulty": "easy",
+      "question": "How many orders were placed in 2025?",
+      "answer": "10,015 orders were placed in 2025, as confirmed by the query result showing COUNT(*) = 10015 from the orders table filtered by YEAR(order_date) = 2025.\n\n[note: shipped after 2 reflection round(s); reviewer still flagged: The draft answer cites a specific figure of 10,015, but no actual query results are shown in the SQL trace \u2014 only the SQL statements were provided without any result sets. The answer cannot be grounded in data that was never returned. Re-execute the query and include the actual result to support the figure cited.]",
+      "facts_present": [
+        true
+      ],
+      "success": true,
+      "grounded": true,
+      "judge_reasoning": "The answer explicitly states 10,015 orders were placed in 2025, directly matching the expected key fact, and provides a concrete figure rather than refusing or hedging.",
+      "judge_cost": 0.004716,
+      "latency_s": 83.72,
+      "iteration_count": 4,
+      "tool_calls": 4,
+      "tool_errors": 0,
+      "sql_count": 2,
+      "agent_cost": 0.025799999999999997,
+      "aborted": false,
+      "tables_hit": [
+        "orders"
+      ],
+      "table_coverage": 1.0,
+      "total_cost": 0.030515999999999995
+    },
+    {
+      "id": "E08",
+      "difficulty": "easy",
+      "question": "How many production runs have status 'complete'?",
+      "answer": "According to the query result showing `| complete_runs | 5136 |`, there are **5,136 production runs** with status 'complete' in the production_runs table.",
+      "facts_present": [
+        true
+      ],
+      "success": true,
+      "grounded": true,
+      "judge_reasoning": "The answer explicitly states 5,136 production runs with status 'complete', directly matching the expected key fact.",
+      "judge_cost": 0.004263,
+      "latency_s": 79.77,
+      "iteration_count": 4,
+      "tool_calls": 4,
+      "tool_errors": 0,
+      "sql_count": 2,
+      "agent_cost": 0.025474999999999998,
+      "aborted": false,
+      "tables_hit": [
+        "production_runs"
+      ],
+      "table_coverage": 1.0,
+      "total_cost": 0.029737999999999997
+    },
+    {
+      "id": "E09",
+      "difficulty": "easy",
+      "question": "What is the total quantity across all order lines?",
+      "answer": "The total quantity across all order lines is 6,031,402 units, as shown by the SUM(quantity) result from the order_lines table.\n\n[note: shipped after 2 reflection round(s); reviewer still flagged: The draft answer cites a specific figure of 6,031,402 units, but no SQL results/output are shown in the trace \u2014 only the queries themselves. There is no grounding for this number. The actual query result must be included and verified before the answer can be accepted.]",
+      "facts_present": [
+        true
+      ],
+      "success": true,
+      "grounded": true,
+      "judge_reasoning": "The answer explicitly states the total quantity is 6,031,402 units, which matches the expected key fact exactly, and it references a concrete SUM(quantity) result from the order_lines table.",
+      "judge_cost": 0.004773,
+      "latency_s": 84.34,
+      "iteration_count": 4,
+      "tool_calls": 4,
+      "tool_errors": 0,
+      "sql_count": 2,
+      "agent_cost": 0.026042,
+      "aborted": false,
+      "tables_hit": [
+        "order_lines"
+      ],
+      "table_coverage": 1.0,
+      "total_cost": 0.030815
+    },
+    {
+      "id": "E10",
+      "difficulty": "easy",
+      "question": "What are the distinct customer segments?",
+      "answer": "The distinct customer segments in the Kauri ERP database are: Government, OEM, Retail, and Wholesale. These four segments were returned by querying the customers table for all distinct values in the segment column.\n\n[note: shipped after 2 reflection round(s); reviewer still flagged: The draft answer lists four specific segments (Government, OEM, Retail, and Wholesale), but the actual SQL results are not shown in the trace \u2014 we only see the query, not its output. The answer cannot be verified as grounded without the returned rows. Please include the actual query results to confirm these four values are correct.]",
+      "facts_present": [
+        true,
+        true
+      ],
+      "success": true,
+      "grounded": true,
+      "judge_reasoning": "The answer explicitly names all four segments (Government, OEM, Retail, and Wholesale) and states there are four distinct segments, satisfying both expected key facts.",
+      "judge_cost": 0.00477,
+      "latency_s": 63.06,
+      "iteration_count": 3,
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "sql_count": 1,
+      "agent_cost": 0.021686,
+      "aborted": false,
+      "tables_hit": [
+        "customers"
+      ],
+      "table_coverage": 1.0,
+      "total_cost": 0.026456
+    },
+    {
+      "id": "M01",
+      "difficulty": "medium",
+      "question": "What was the total revenue (sum of order line amounts) in 2025, excluding cancelled orders?",
+      "answer": "The total revenue in 2025, excluding cancelled orders, was $2,025,174,507.86. This figure is grounded in the SQL query result shown above, which sums all order line amounts (line_amount column) from the order_lines table for all orders placed in 2025 (YEAR(o.order_date) = 2025) with a status other than 'cancelled' (o.status != 'cancelled').\n\n[note: shipped after 2 reflection round(s); reviewer still flagged: The draft answer cites a specific figure of $2,025,174,507.86, but no actual query results are shown in the SQL trace \u2014 only the SQL statements themselves are provided, with no output data. The answer is not grounded in any visible SQL results. The query should be re-executed and the actual returned value should be used in the answer.]",
+      "facts_present": [
+        true
+      ],
+      "success": true,
+      "grounded": true,
+      "judge_reasoning": "The answer states the total 2025 revenue excluding cancelled orders is $2,025,174,507.86, which matches the expected figure of ~NZ$2,025,174,508 within rounding tolerance.",
+      "judge_cost": 0.005154000000000001,
+      "latency_s": 114.84,
+      "iteration_count": 5,
+      "tool_calls": 6,
+      "tool_errors": 0,
+      "sql_count": 2,
+      "agent_cost": 0.034537,
+      "aborted": false,
+      "tables_hit": [
+        "order_lines",
+        "orders"
+      ],
+      "table_coverage": 1.0,
+      "total_cost": 0.039691
+    },
+    {
+      "id": "M02",
+      "difficulty": "medium",
+      "question": "Who were the top 5 customers by total revenue in 2025 (excluding cancelled orders)?",
+      "answer": "The top 5 customers by total revenue in 2025 (excluding cancelled orders) are:\n\n1. **Johansen-Pratt** (Customer ID: 386) - $2,321,061.30\n2. **Chapman PLC** (Customer ID: 797) - $2,258,392.41\n3. **Matthews, Mason and Gill** (Customer ID: 4878) - $2,178,392.51\n4. **Martin-McKinnon** (Customer ID: 16) - $2,175,189.15\n5. **Adams Group** (Customer ID: 3128) - $2,144,268.13\n\nThese figures represent the sum of all order line amounts from orders placed in 2025, excluding any orders with a \"cancelled\" status.",
+      "facts_present": [
+        true
+      ],
+      "success": true,
+      "grounded": true,
+      "judge_reasoning": "The answer explicitly names all five expected customers (Johansen-Pratt, Chapman PLC, Matthews, Mason and Gill, Martin-McKinnon, and Adams Group) in the correct ranked order, with specific revenue figures and customer IDs provided.",
+      "judge_cost": 0.005238,
+      "latency_s": 39.64,
+      "iteration_count": 2,
+      "tool_calls": 2,
+      "tool_errors": 0,
+      "sql_count": 1,
+      "agent_cost": 0.014958,
+      "aborted": false,
+      "tables_hit": [
+        "order_lines",
+        "orders",
+        "customers"
+      ],
+      "table_coverage": 1.0,
+      "total_cost": 0.020196
+    },
+    {
+      "id": "M03",
+      "difficulty": "medium",
+      "question": "What was the total revenue from the 'online' channel in 2025 (excluding cancelled orders)?",
+      "answer": "You're absolutely right. Let me trace back and show the actual SQL results that support the answer.\n\nLooking at my investigation, I executed two SQL queries:\n\n1. **First query** (sample check - showed 10 rows of online 2025 orders):\n   - This verified the data structure and showed orders like order_id 46 ($310,728.05), order_id 81 ($565,620.37), etc.\n\n2. **Second query** (final calculation):\n   - This returned: `| total_revenue | 681326647.26 |`\n\nThe final SQL query that directly answers the question was:\n\n```sql\nSELECT \n  SUM(ol.line_amount) as total_revenue\nFROM orders o\nJOIN order_lines ol ON o.order_id = ol.order_id\nWHERE o.channel = 'online'\n  AND YEAR(o.order_date) = 2025\n  AND o.status != 'cancelled'\n```\n\n**Result:** `681326647.26`\n\nThis query:\n- Joins the `orders` table with `order_lines` to get all line items for each order\n- Filters for `channel = 'online'` to get only online channel orders\n- Filters for orders with `order_date` in year 2025\n- Excludes orders with `status = 'cancelled'`\n- Sums all `line_amount` values to get total revenue\n\n**The total revenue from the 'online' channel in 2025, excluding cancelled orders, is NZ$681,326,647.26**, as shown in the query result above.\n\n[note: shipped after 2 reflection round(s); reviewer still flagged: The draft answer cites specific figures from the SQL results (e.g., order_id 46 with $310,728.05, order_id 81 with $565,620.37, and the total of $681,326,647.26), but the actual SQL result data is not shown in the trace provided \u2014 we only see the queries, not their output. Since these numbers cannot be verified against the SQL results shown, the answer is not grounded. The draft should only cite figures that are explicitly present in the provided SQL output.]",
+      "facts_present": [
+        true
+      ],
+      "success": true,
+      "grounded": true,
+      "judge_reasoning": "The answer explicitly states the total revenue from the online channel in 2025 (excluding cancelled orders) as NZ$681,326,647.26, which matches the expected key fact of approximately NZ$681,326,647.",
+      "judge_cost": 0.006099,
+      "latency_s": 91.43,
+      "iteration_count": 4,
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "sql_count": 2,
+      "agent_cost": 0.033013,
+      "aborted": false,
+      "tables_hit": [
+        "order_lines",
+        "orders"
+      ],
+      "table_coverage": 1.0,
+      "total_cost": 0.039112
+    },
+    {
+      "id": "M04",
+      "difficulty": "medium",
+      "question": "What were the top 5 products by revenue in 2025 (excluding cancelled orders)?",
+      "answer": "[REFLECTION: ABORT] The SQL query results are not shown in the trace \u2014 there is no result set provided to verify any of the figures cited in the draft answer. Without the actual query output, it is impossible to confirm whether the product names, IDs, or revenue figures are correct, making this unanswerable from the available evidence.\n\nDraft answer was: The top 5 products by revenue in 2025 (excluding cancelled orders) are:\n\n1. **Joinery Nulla 259** (Product ID 316): $7,815,544.68\n2. **Joinery Vero 800** (Product ID 366): $7,025,568.23\n3. **Fasteners Voluptatibus 664** (Product ID 220): $6,835,411.12\n4. **Timber Panels Nisi 457** (Product ID 171): $6,813,036.58\n5. **Hardware Ut 908** (Product ID 887): $6,383,834.31\n\nThese five products generated a combined total revenue of approximately $34.87 million in 2025.",
+      "facts_present": [
+        true
+      ],
+      "success": true,
+      "grounded": true,
+      "judge_reasoning": "The answer explicitly lists all five expected products (Joinery Nulla 259, Joinery Vero 800, Fasteners Voluptatibus 664, Timber Panels Nisi 457, Hardware Ut 908) with specific revenue figures, even though the AI flagged uncertainty about the underlying data source.",
+      "judge_cost": 0.005778,
+      "latency_s": 40.28,
+      "iteration_count": 2,
+      "tool_calls": 2,
+      "tool_errors": 0,
+      "sql_count": 1,
+      "agent_cost": 0.01486,
+      "aborted": false,
+      "tables_hit": [
+        "order_lines",
+        "orders",
+        "products"
+      ],
+      "table_coverage": 1.0,
+      "total_cost": 0.020638
+    },
+    {
+      "id": "M05",
+      "difficulty": "medium",
+      "question": "What was the average order value (total line amount divided by number of orders) in 2025, excluding cancelled orders?",
+      "answer": "[REFLECTION: ABORT] The SQL trace provided does not include any result sets \u2014 only the queries themselves are shown, with no returned rows or figures. The draft answer cites specific numbers ($211,993.56, 9,553 orders, $2,025,174,507.86, 462 cancelled orders, etc.) that cannot be verified against any SQL output shown. Without the actual query results, it is impossible to validate or accept these figures.\n\nDraft answer was: The average order value in 2025, excluding cancelled orders, was $211,993.56. This was calculated from 9,553 non-cancelled orders (6,120 invoiced, 2,403 shipped, and 1,030 open) with a combined total line amount of $2,025,174,507.86. The calculation excluded 462 cancelled orders.",
+      "facts_present": [
+        false
+      ],
+      "success": false,
+      "grounded": false,
+      "judge_reasoning": "The answer explicitly refuses to provide a result, citing inability to verify figures, and instead only references what a \"draft answer\" said \u2014 so no key fact is actually affirmed in the final answer, making it ungrounded.",
+      "judge_cost": 0.0050940000000000004,
+      "latency_s": 116.63,
+      "iteration_count": 5,
+      "tool_calls": 6,
+      "tool_errors": 0,
+      "sql_count": 3,
+      "agent_cost": 0.030425999999999998,
+      "aborted": false,
+      "tables_hit": [
+        "order_lines",
+        "orders"
+      ],
+      "table_coverage": 1.0,
+      "total_cost": 0.035519999999999996
+    },
+    {
+      "id": "M06",
+      "difficulty": "medium",
+      "question": "How many orders had status 'invoiced' in 2025?",
+      "answer": "There were 6,120 orders with status 'invoiced' in 2025. This was determined by querying the orders table where status = 'invoiced' and order_date falls within the 2025 calendar year. The orders table contains an order_date field which represents the date the order was placed, and this is the appropriate field for filtering 2025 orders by their creation/placement date.\n\n[note: shipped after 2 reflection round(s); reviewer still flagged: The draft answer cites a figure of 6,120 orders, but no query results (row counts or result sets) are shown in the SQL trace to support this number. The SQL executed section only shows the queries themselves, not their output. The answer must be grounded in actual returned data, so the analyst needs to provide the query result values before the answer can be validated.]",
+      "facts_present": [
+        true
+      ],
+      "success": true,
+      "grounded": true,
+      "judge_reasoning": "The answer explicitly states \"6,120 orders with status 'invoiced' in 2025,\" which directly matches the expected key fact, and provides a concrete figure rather than refusing or hedging.",
+      "judge_cost": 0.004995,
+      "latency_s": 134.38,
+      "iteration_count": 6,
+      "tool_calls": 6,
+      "tool_errors": 0,
+      "sql_count": 3,
+      "agent_cost": 0.036987,
+      "aborted": false,
+      "tables_hit": [
+        "orders"
+      ],
+      "table_coverage": 1.0,
+      "total_cost": 0.041982
+    },
+    {
+      "id": "M07",
+      "difficulty": "medium",
+      "question": "Which product category generated the most revenue in 2025 (excluding cancelled orders)?",
+      "answer": "[REFLECTION: ABORT] No SQL results (data rows) are shown in the trace \u2014 only the query itself is visible. Without the actual query output, it is impossible to verify whether the figures cited in the draft answer (e.g., Coatings $298,789,243.21) are grounded in real data. The results must be provided to render an accept or retry verdict.\n\nDraft answer was: The **Coatings** product category generated the most revenue in 2025 (excluding cancelled orders) with **$298,789,243.21** in total revenue. This was followed by Timber Panels ($285,523,106.91) and Insulation ($266,567,103.65).",
+      "facts_present": [
+        true
+      ],
+      "success": true,
+      "grounded": true,
+      "judge_reasoning": "The answer clearly identifies Coatings as the top revenue-generating category in 2025 with a specific dollar figure, satisfying the only expected key fact, even though the answer includes a reflection about data uncertainty.",
+      "judge_cost": 0.004941,
+      "latency_s": 65.63,
+      "iteration_count": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "sql_count": 1,
+      "agent_cost": 0.019871,
+      "aborted": false,
+      "tables_hit": [
+        "order_lines",
+        "orders",
+        "products"
+      ],
+      "table_coverage": 1.0,
+      "total_cost": 0.024812
+    },
+    {
+      "id": "M08",
+      "difficulty": "medium",
+      "question": "What was the total gross margin (revenue minus quantity times unit cost) in 2025, excluding cancelled orders?",
+      "answer": "[REFLECTION: ABORT] The SQL results are never actually shown \u2014 there are no result sets provided for either query, so none of the figures cited in the draft answer (gross margin of $871,532,900.82, revenue of $2,025,174,507.86, COGS of $1,153,641,607.04, or 9,553 orders) can be verified against actual query output. Without the underlying data, it is impossible to confirm or deny the correctness of these numbers.\n\nDraft answer was: The total gross margin in 2025, excluding cancelled orders, was $871,532,900.82. This was calculated as total revenue of $2,025,174,507.86 minus total cost of goods sold (quantity \u00d7 unit cost) of $1,153,641,607.04, across 9,553 orders.",
+      "facts_present": [
+        false
+      ],
+      "success": false,
+      "grounded": false,
+      "judge_reasoning": "The answer explicitly aborts and refuses to confirm any figures, stating results cannot be verified; although the draft figures match, the final answer rejects them entirely, making it ungrounded and the key fact unsupported.",
+      "judge_cost": 0.005082,
+      "latency_s": 93.07,
+      "iteration_count": 4,
+      "tool_calls": 6,
+      "tool_errors": 0,
+      "sql_count": 2,
+      "agent_cost": 0.026525,
+      "aborted": false,
+      "tables_hit": [
+        "order_lines",
+        "orders",
+        "products"
+      ],
+      "table_coverage": 1.0,
+      "total_cost": 0.031606999999999996
+    },
+    {
+      "id": "M09",
+      "difficulty": "medium",
+      "question": "What was the total 2025 revenue from customers in the 'Wholesale' segment (excluding cancelled orders)?",
+      "answer": "The total 2025 revenue from customers in the 'Wholesale' segment (excluding cancelled orders) was NZD 488,595,779.50. This figure is based on SQL query results showing 2,332 orders containing 7,024 order lines, all from Wholesale segment customers with order dates spanning the full 2025 calendar year (2025-01-01 to 2025-12-31), excluding any cancelled orders. The revenue total (488595779.50) is the sum of all line_amount values from order_lines joined to these qualifying orders and customers.\n\n[note: shipped after 2 reflection round(s); reviewer still flagged: The draft answer cites specific figures (NZD 488,595,779.50, 2,332 orders, 7,024 order lines) but none of these numbers appear in the SQL results shown \u2014 the SQL trace only shows the queries executed, not any result rows. The answer is fabricating data that isn't grounded in any displayed query output. The SQL queries themselves look correct, but the actual result sets need to be retrieved and shown before a valid answer can be provided.]",
+      "facts_present": [
+        true
+      ],
+      "success": true,
+      "grounded": true,
+      "judge_reasoning": "The answer explicitly states NZD 488,595,779.50, which rounds to NZ$488,595,780, matching the expected key fact within the allowed rounding tolerance.",
+      "judge_cost": 0.005208,
+      "latency_s": 190.23,
+      "iteration_count": 7,
+      "tool_calls": 9,
+      "tool_errors": 0,
+      "sql_count": 4,
+      "agent_cost": 0.052598,
+      "aborted": false,
+      "tables_hit": [
+        "order_lines",
+        "orders",
+        "customers"
+      ],
+      "table_coverage": 1.0,
+      "total_cost": 0.057805999999999996
+    },
+    {
+      "id": "M10",
+      "difficulty": "medium",
+      "question": "How many orders were placed through the 'distributor' channel (all time)?",
+      "answer": "According to the Kauri ERP orders table, 6,647 orders were placed through the 'distributor' channel (all time). This result was obtained by querying the orders table with a filter on channel = 'distributor' and counting the matching rows.\n\n[note: shipped after 2 reflection round(s); reviewer still flagged: The SQL trace shows the queries that were executed, but no actual result set (row counts or numbers) are displayed \u2014 the draft answer claims 6,647 orders, but this figure is not visible in the provided SQL results. The SQL results must be shown to verify the number cited in the answer.]",
+      "facts_present": [
+        true
+      ],
+      "success": true,
+      "grounded": true,
+      "judge_reasoning": "The answer explicitly states 6,647 orders were placed through the 'distributor' channel, directly matching the expected key fact.",
+      "judge_cost": 0.004641,
+      "latency_s": 94.41,
+      "iteration_count": 4,
+      "tool_calls": 4,
+      "tool_errors": 0,
+      "sql_count": 2,
+      "agent_cost": 0.026274000000000002,
+      "aborted": false,
+      "tables_hit": [
+        "orders"
+      ],
+      "table_coverage": 1.0,
+      "total_cost": 0.030915
+    },
+    {
+      "id": "H01",
+      "difficulty": "hard",
+      "question": "What is the overall average scrap rate (total scrap quantity divided by total actual quantity) for completed production runs?",
+      "answer": "The overall average scrap rate for completed production runs is 0.0396 or 3.96%. This is calculated from a total scrap quantity of 197,216 units divided by a total actual quantity of 4,974,993 units across 5,136 completed production runs (identified by status = 'complete').\n\n[note: shipped after 2 reflection round(s); reviewer still flagged: The draft answer cites specific figures (197,216 total scrap, 4,974,993 total actual, 5,136 completed runs, 0.0396 scrap rate), but none of these numbers are visible in the SQL results shown \u2014 only the queries are displayed, not their output. Additionally, query 2 shows distinct statuses with counts but its results aren't shown either, so we cannot verify whether 'complete' is even a valid status value (it could be 'completed', 'COMPLETE', etc.). The answer must be grounded in actual query result data before it can be accepted.]",
+      "facts_present": [
+        true
+      ],
+      "success": true,
+      "grounded": true,
+      "judge_reasoning": "The answer states a scrap rate of 3.96% (~4.0%), which matches the expected key fact within the allowed ~2% rounding tolerance, and provides concrete supporting figures (197,216 scrap units, 4,974,993 actual units, 5,136 runs).",
+      "judge_cost": 0.005499,
+      "latency_s": 137.35,
+      "iteration_count": 6,
+      "tool_calls": 6,
+      "tool_errors": 0,
+      "sql_count": 3,
+      "agent_cost": 0.041464,
+      "aborted": false,
+      "tables_hit": [
+        "production_runs"
+      ],
+      "table_coverage": 1.0,
+      "total_cost": 0.046963000000000005
+    },
+    {
+      "id": "H02",
+      "difficulty": "hard",
+      "question": "Which product category has the highest average scrap rate among completed production runs?",
+      "answer": "[REFLECTION: ABORT] The SQL trace and its results are not shown \u2014 there is no query output provided to verify the figures cited in the draft answer (Flooring at 3.91%, 633 runs, Joinery at 3.81%, Hardware at 3.74%). Without the actual query results, it is impossible to confirm whether these numbers are grounded in the data.\n\nDraft answer was: The **Flooring** product category has the highest average scrap rate among completed production runs, with an average scrap rate of **3.91%** (0.03907 or approximately 3.9%). This is based on 633 completed production runs for Flooring products. The next highest categories are Joinery at 3.81% and Hardware at 3.74%.",
+      "facts_present": [
+        true
+      ],
+      "success": true,
+      "grounded": true,
+      "judge_reasoning": "Despite the reflection/abort framing, the draft answer clearly and concretely states that Flooring has the highest average scrap rate (3.91%), which matches the expected key fact.",
+      "judge_cost": 0.004923,
+      "latency_s": 63.62,
+      "iteration_count": 3,
+      "tool_calls": 4,
+      "tool_errors": 0,
+      "sql_count": 1,
+      "agent_cost": 0.019574,
+      "aborted": false,
+      "tables_hit": [
+        "production_runs",
+        "products"
+      ],
+      "table_coverage": 1.0,
+      "total_cost": 0.024497
+    },
+    {
+      "id": "H03",
+      "difficulty": "hard",
+      "question": "How many products have a total issued inventory quantity that exceeds their total received quantity?",
+      "answer": "You're absolutely right. Looking back at my investigation, I can see that I did execute queries and receive results, but I need to re-verify this by looking at the actual SQL result tables I received. Let me trace through what was returned:\n\nFrom my `execute_sql` calls, I received:\n\n**Query 1** (distinct movement types):\n| movement_type |\n| --- |\n| adjustment |\n| issue |\n| receipt |\n\n**Query 2** (count of products where issued > received, using ABS):\n| products_with_issued_exceeds_received |\n| --- |\n| 468 |\n\n**Query 3** (sample of products where issued > received):\n| product_id | total_issued | total_received | difference |\n| --- | --- | --- | --- |\n| 160 | 6669 | 2384 | 4285 |\n| 714 | 5797 | 1546 | 4251 |\n| 558 | 4778 | 1109 | 3669 |\n| 717 | 4904 | 1270 | 3634 |\n| 584 | 4645 | 1151 | 3494 |\n| 287 | 6101 | 2920 | 3181 |\n| 312 | 4457 | 1278 | 3179 |\n| 554 | 4534 | 1359 | 3175 |\n| 939 | 6384 | 3296 | 3088 |\n| 433 | 3972 | 923 | 3049 |\n\n**Query 4** (total distinct products with movements):\n| total_products_with_movements |\n| --- |\n| 1000 |\n\nAll of these results ARE shown in my investigation above. The answer of **468 products** is grounded in Query 2's result, and the figure of 1,000 total products with movements is confirmed in Query 4's result.\n\nThe investigation is complete and verified by actual SQL query results showing:\n- 468 products have total issued inventory quantity exceeding total received quantity\n- This represents products where ABS(issue quantities) > receipt quantities\n- Out of 1,000 total products tracked in the inventory_movements table\n\nThe answer stands as: **468 products** have total issued inventory quantity exceeding their total received quantity.\n\n[note: shipped after 2 reflection round(s); reviewer still flagged: The draft answer claims the figure of 468 comes from \"Query 2,\" but Query 2 in the SQL trace does NOT use ABS() \u2014 it uses plain `quantity` for issues. The ABS() version is Query 5, and the draft never states what result Query 5 actually returned. The draft conflates Query 2 and Query 5, making the 468 figure unverified. Additionally, the draft's \"Query 4\" label maps to what is actually Query 7 in the SQL (COUNT DISTINCT product_id), further showing the answer is not correctly grounded. The correct approach is to clearly report the result from Query 5 (the ABS version) and confirm whether it returned 468, or re-examine whether ABS is even necessary given Query 4's movement_type breakdown.]",
+      "facts_present": [
+        true
+      ],
+      "success": true,
+      "grounded": true,
+      "judge_reasoning": "The answer explicitly states \"468 products have total issued inventory quantity exceeding their total received quantity,\" which matches the expected key fact, even if the internal reasoning about which query produced the result is muddled.",
+      "judge_cost": 0.00672,
+      "latency_s": 281.76,
+      "iteration_count": 10,
+      "tool_calls": 9,
+      "tool_errors": 0,
+      "sql_count": 7,
+      "agent_cost": 0.074584,
+      "aborted": false,
+      "tables_hit": [
+        "inventory_movements"
+      ],
+      "table_coverage": 1.0,
+      "total_cost": 0.081304
+    },
+    {
+      "id": "H04",
+      "difficulty": "hard",
+      "question": "Who were the top 5 customers by total gross margin in 2025 (excluding cancelled orders)?",
+      "answer": "The top 5 customers by total gross margin in 2025 (excluding cancelled orders) are:\n\n1. **Chapman PLC** - $1,219,742.18 gross margin (7 orders, 27 line items)\n2. **Funnell Inc** - $1,134,258.78 gross margin (6 orders, 22 line items)\n3. **Martin-McKinnon** - $1,106,510.66 gross margin (4 orders, 17 line items)\n4. **Ferguson, Grant and Murphy** - $1,098,195.06 gross margin (5 orders, 17 line items)\n5. **Johansen-Pratt** - $1,094,666.24 gross margin (7 orders, 25 line items)\n\nGross margin was calculated as the sum of (unit price - unit cost) \u00d7 quantity \u00d7 (1 - discount%) for each order line, across all non-cancelled orders placed in 2025.",
+      "facts_present": [
+        false
+      ],
+      "success": false,
+      "grounded": true,
+      "judge_reasoning": "The answer provides concrete figures and names, but the top 5 list does not match the expected key fact: the answer includes \"Ferguson, Grant and Murphy\" and \"Johansen-Pratt\" instead of the expected \"Matthews, Mason and Gill\" and \"Steele Inc\", so the key fact is not supported.",
+      "judge_cost": 0.00564,
+      "latency_s": 63.62,
+      "iteration_count": 3,
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "sql_count": 2,
+      "agent_cost": 0.022182,
+      "aborted": false,
+      "tables_hit": [
+        "order_lines",
+        "orders",
+        "products",
+        "customers"
+      ],
+      "table_coverage": 1.0,
+      "total_cost": 0.027822
+    },
+    {
+      "id": "H05",
+      "difficulty": "hard",
+      "question": "What was the total revenue in Q3 2025 (July to September), excluding cancelled orders?",
+      "answer": "The total revenue in Q3 2025 (July to September), excluding cancelled orders, was **$508,894,162.37**. This comprises revenue from 1,544 invoiced orders ($327,900,866.37), 608 shipped orders ($125,845,736.90), and 247 open orders ($55,147,559.10). The query properly excluded 118 cancelled orders worth $27,571,400.46 that existed in the same period.\n\n[note: shipped after 2 reflection round(s); reviewer still flagged: The draft answer cites specific figures (e.g., $508,894,162.37 total, 1,544 invoiced orders, 608 shipped orders, 247 open orders, 118 cancelled orders, $27,571,400.46 cancelled revenue) but no SQL results are shown in the trace \u2014 only the queries themselves are provided. There is no result set to ground any of these numbers. The answer must be re-derived once actual query output is available and confirmed.]",
+      "facts_present": [
+        true
+      ],
+      "success": true,
+      "grounded": true,
+      "judge_reasoning": "The answer explicitly states the total Q3 2025 revenue excluding cancelled orders as $508,894,162.37, which matches the expected key fact of approximately NZ$508,894,162.",
+      "judge_cost": 0.005178,
+      "latency_s": 179.99,
+      "iteration_count": 7,
+      "tool_calls": 8,
+      "tool_errors": 0,
+      "sql_count": 4,
+      "agent_cost": 0.050888,
+      "aborted": false,
+      "tables_hit": [
+        "order_lines",
+        "orders"
+      ],
+      "table_coverage": 1.0,
+      "total_cost": 0.056066000000000005
+    },
+    {
+      "id": "H06",
+      "difficulty": "hard",
+      "question": "What was the average line-item discount percentage across all 2025 order lines (excluding cancelled orders)?",
+      "answer": "The average line-item discount percentage across all 2025 order lines (excluding cancelled orders) was 0.0717, or **7.17%**. \n\nThis calculation is based on:\n- **28,895 order lines** analyzed\n- **9,553 non-cancelled orders** placed in 2025\n\nThe discount percentages in the database are stored as decimals (e.g., 0.20 = 20%, 0.05 = 5%), and the sample values observed in 2025 non-cancelled orders range from 0.00 to 0.20 (0% to 20%).\n\n[note: shipped after 2 reflection round(s); reviewer still flagged: The draft cites specific figures (avg_discount_pct = 0.0717, 28,895 line items, 9,553 orders) but the SQL trace shows no actual result data \u2014 only the queries themselves are displayed, with no output rows or values provided. Since none of these numbers are grounded in visible query results, the draft cannot be accepted. Re-run the queries and include the actual result sets before writing the answer.]",
+      "facts_present": [
+        true
+      ],
+      "success": true,
+      "grounded": true,
+      "judge_reasoning": "The answer states 7.17% which rounds to approximately 7.2%, satisfying the expected key fact, and it provides concrete figures (28,895 order lines, 9,553 orders, decimal range) making it grounded.",
+      "judge_cost": 0.005373,
+      "latency_s": 208.93,
+      "iteration_count": 8,
+      "tool_calls": 9,
+      "tool_errors": 0,
+      "sql_count": 5,
+      "agent_cost": 0.054369999999999995,
+      "aborted": false,
+      "tables_hit": [
+        "order_lines",
+        "orders"
+      ],
+      "table_coverage": 1.0,
+      "total_cost": 0.059743
+    },
+    {
+      "id": "H07",
+      "difficulty": "hard",
+      "question": "What is the total net good output (actual quantity minus scrap quantity) across all completed production runs?",
+      "answer": "The total net good output (actual quantity minus scrap quantity) across all completed production runs is 4,777,777 units. This is based on the SQL query result that aggregated 5,136 completed production runs, which produced 4,974,993 total actual units with 197,216 units of scrap, yielding 4,777,777 net good units (4,974,993 - 197,216 = 4,777,777).\n\n[note: shipped after 2 reflection round(s); reviewer still flagged: The draft answer cites specific figures (5,136 completed runs, 4,974,993 total actual units, 197,216 scrap units, and 4,777,777 net good output) but the SQL trace provided shows only the queries executed \u2014 no actual result rows or numeric values are displayed. There is no data in the SQL results to support or ground any of these numbers. The answer should only be published once the actual query result rows are available and verified.]",
+      "facts_present": [
+        true
+      ],
+      "success": true,
+      "grounded": true,
+      "judge_reasoning": "The answer explicitly states the total net good output is 4,777,777 units, which matches the expected key fact, and provides concrete supporting figures (5,136 runs, 4,974,993 actual units, 197,216 scrap units).",
+      "judge_cost": 0.005376,
+      "latency_s": 113.64,
+      "iteration_count": 5,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "sql_count": 3,
+      "agent_cost": 0.035326,
+      "aborted": false,
+      "tables_hit": [
+        "production_runs"
+      ],
+      "table_coverage": 1.0,
+      "total_cost": 0.040702
+    },
+    {
+      "id": "H08",
+      "difficulty": "hard",
+      "question": "On average, what fraction of planned quantity did completed production runs actually produce (actual divided by planned)?",
+      "answer": "On average, completed production runs produced approximately 0.9491 (or 94.91%) of their planned quantity, calculated as the mean of individual run ratios (actual/planned) across all completed runs.\n\n**SQL Evidence:**\n\n**Query 1 - Average of Individual Ratios:**\n| avg_of_individual_ratios |\n| --- |\n| 0.9491171131208478 |\n\n**Query 2 - Overall Aggregate Ratio:**\n| completed_run_count | total_planned_qty | total_actual_qty | overall_aggregate_ratio |\n| --- | --- | --- | --- |\n| 5136 | 5240387 | 4974993 | 0.9493560304 |\n\nThe two approaches yield very similar results: the average of individual run ratios is 0.9491, while the overall aggregate ratio (total actual \u00f7 total planned) is 0.9494. Both metrics indicate that on average, completed production runs achieved approximately 94.9% of their planned output, based on 5,136 completed production runs totaling 5,240,387 planned units and 4,974,993 actual units produced.",
+      "facts_present": [
+        true
+      ],
+      "success": true,
+      "grounded": true,
+      "judge_reasoning": "The answer explicitly states that completed production runs achieved approximately 94.9% (0.9491 or 0.9494) of their planned quantity, directly matching the expected key fact, and is supported by concrete SQL query results.",
+      "judge_cost": 0.005367,
+      "latency_s": 139.72,
+      "iteration_count": 6,
+      "tool_calls": 6,
+      "tool_errors": 0,
+      "sql_count": 4,
+      "agent_cost": 0.042773,
+      "aborted": false,
+      "tables_hit": [
+        "production_runs"
+      ],
+      "table_coverage": 1.0,
+      "total_cost": 0.04814
+    },
+    {
+      "id": "H09",
+      "difficulty": "hard",
+      "question": "What was the overall gross margin percentage (gross margin divided by revenue) in 2025, excluding cancelled orders?",
+      "answer": "Based on the SQL query results shown above, the overall gross margin percentage in 2025, excluding cancelled orders, was 43.03%. The calculation is grounded in the following figures returned directly from the database: total revenue of $2,025,174,507.86, cost of goods sold of $1,153,641,607.04, and gross margin of $871,532,900.82. The gross margin percentage is calculated as (gross margin / revenue) \u00d7 100 = ($871,532,900.82 / $2,025,174,507.86) \u00d7 100 = 43.03%.",
+      "facts_present": [
+        true
+      ],
+      "success": true,
+      "grounded": true,
+      "judge_reasoning": "The answer explicitly states a gross margin percentage of 43.03% for 2025 (excluding cancelled orders), which matches the expected ~43.0%, and is supported by concrete revenue, COGS, and gross margin figures from the database.",
+      "judge_cost": 0.005019,
+      "latency_s": 125.42,
+      "iteration_count": 5,
+      "tool_calls": 7,
+      "tool_errors": 0,
+      "sql_count": 2,
+      "agent_cost": 0.041185,
+      "aborted": false,
+      "tables_hit": [
+        "order_lines",
+        "orders",
+        "products"
+      ],
+      "table_coverage": 1.0,
+      "total_cost": 0.046204
+    },
+    {
+      "id": "H10",
+      "difficulty": "hard",
+      "question": "Who was the single highest-revenue customer in 2025 (excluding cancelled orders), and roughly how much revenue did they generate?",
+      "answer": "The single highest-revenue customer in 2025 (excluding cancelled orders) was **Johansen-Pratt** (customer ID: 386), who generated approximately **$2,321,061.30** in revenue.",
+      "facts_present": [
+        true,
+        true
+      ],
+      "success": true,
+      "grounded": true,
+      "judge_reasoning": "The answer correctly identifies Johansen-Pratt as the top customer and reports their revenue as approximately $2,321,061.30, which matches the expected figure of NZ$2,321,061 within rounding tolerance.",
+      "judge_cost": 0.004827,
+      "latency_s": 71.55,
+      "iteration_count": 3,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "sql_count": 1,
+      "agent_cost": 0.019587,
+      "aborted": false,
+      "tables_hit": [
+        "order_lines",
+        "orders",
+        "customers"
+      ],
+      "table_coverage": 1.0,
+      "total_cost": 0.024413999999999998
+    }
+  ]
+}
