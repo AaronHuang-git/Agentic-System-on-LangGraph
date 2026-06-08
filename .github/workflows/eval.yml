@@ -1,0 +1,29 @@
+name: eval
+
+# Runs the API-free checks on every push/PR: the safety suite and the eval-harness mechanics
+# (a dry run with stub models). No ANTHROPIC_API_KEY / secrets required, so the pipeline is fully
+# reproducible in CI without spending on live LLM calls. The full, paid eval (run_eval.py without
+# --dry-run) is run locally and its results committed under evals/results/.
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Safety tests
+        run: python tests/test_safety.py
+      - name: Eval harness mechanics (dry run, no API key)
+        run: python evals/run_eval.py --dry-run --name ci_dry_run
+      - name: Pattern A/B mechanics (dry run, no API key)
+        run: python evals/compare_patterns.py --dry-run --limit 6
